@@ -34,3 +34,7 @@ Thumbs.db
 # Temporary folders
 _build_check/
 _tmp_docx_read/
+
+# Non-assignment demo content
+Demos/
+PptSqliteAdoDemo/
