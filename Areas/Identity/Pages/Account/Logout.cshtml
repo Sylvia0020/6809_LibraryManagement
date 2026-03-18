@@ -1,0 +1,28 @@
+﻿@page
+@model LogoutModel
+@{
+    ViewData["Title"] = "Sign Out";
+}
+
+<div class="identity-shell">
+    <div class="identity-card logout-card">
+        <h1 class="identity-title">@ViewData["Title"]</h1>
+        @{
+            if (User.Identity?.IsAuthenticated ?? false)
+            {
+                <p class="identity-subtitle">You are currently signed in. Select the button below to safely sign out of your library account.</p>
+                <form class="identity-form" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
+                    <button type="submit" class="w-100 btn btn-lg btn-primary">Sign Out</button>
+                </form>
+            }
+            else
+            {
+                <p class="identity-subtitle">You have successfully signed out of the LibraryManagement application.</p>
+                <div class="home-actions">
+                    <a class="btn btn-lg btn-primary home-primary-btn" asp-area="" asp-controller="Home" asp-action="Index">Return Home</a>
+                    <a class="btn btn-lg home-secondary-btn" asp-area="Identity" asp-page="/Account/Login">Sign In Again</a>
+                </div>
+            }
+        }
+    </div>
+</div>

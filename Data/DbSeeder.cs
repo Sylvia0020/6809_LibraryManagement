@@ -72,7 +72,7 @@ namespace LibraryManagement.Data
 
         public static async Task SeedAsync(AppDbContext context)
         {
-            await context.Database.MigrateAsync();
+            await context.Database.MigrateAsync();//add
 
             await SeedAuthorsAsync(context);
             await SeedBranchesAsync(context);
@@ -95,6 +95,9 @@ namespace LibraryManagement.Data
             var authorsToAdd = AuthorNames
                 .Where(name => !existingNames.Contains(name))
                 .Take(missingCount)
+                //Select only names not found in the database
+                // Maximum number of missing names to retrieve
+                // Avoid duplicate insertions
                 .Select(name => new Author { Name = name })
                 .ToList();
 
@@ -158,7 +161,7 @@ namespace LibraryManagement.Data
         private static async Task SeedBooksAsync(AppDbContext context)
         {
             var currentBookCount = await context.Books.CountAsync();
-            if (currentBookCount >= 20)
+            if (currentBookCount >= 20)//max 20 books
             {
                 return;
             }
@@ -169,6 +172,8 @@ namespace LibraryManagement.Data
 
             var authors = await context.Authors.ToListAsync();
             var branches = await context.LibraryBranches.ToListAsync();
+            //If there is no author or branch library → return directly
+            // Because books must rely on foreign keys
             if (authors.Count == 0 || branches.Count == 0)
             {
                 return;
@@ -199,6 +204,7 @@ namespace LibraryManagement.Data
                     continue;
                 }
 
+                //Distribute the books evenly among the branch libraries
                 var branchId = branches[index % branches.Count].LibraryBranchId;
                 booksToAdd.Add(new Book
                 {
@@ -209,6 +215,7 @@ namespace LibraryManagement.Data
                 index++;
             }
 
+            //批量插入
             if (booksToAdd.Count > 0)
             {
                 context.Books.AddRange(booksToAdd);

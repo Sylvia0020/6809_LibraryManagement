@@ -67,6 +67,7 @@ namespace LibraryManagement.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        //Edit
         public async Task<IActionResult> Edit(int id)
         {
             var book = await _bookService.GetByIdAsync(id);
@@ -78,7 +79,7 @@ namespace LibraryManagement.Controllers
             await PopulateSelectionDataAsync(book.AuthorId, book.LibraryBranchId);
             return View(book);
         }
-
+        //post
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("BookId,Title,AuthorId,LibraryBranchId")] Book book)
@@ -105,12 +106,14 @@ namespace LibraryManagement.Controllers
                 ModelState.AddModelError("LibraryBranchId", "Selected branch does not exist.");
             }
 
+            //failed check, back edit
             if (!ModelState.IsValid)
             {
                 await PopulateSelectionDataAsync(book.AuthorId, book.LibraryBranchId);
                 return View(book);
             }
 
+            // update and failed update
             var updated = await _bookService.UpdateAsync(book);
             if (!updated)
             {
@@ -120,6 +123,7 @@ namespace LibraryManagement.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+       //delete
         public async Task<IActionResult> Delete(int id)
         {
             var book = await _bookService.GetDetailsAsync(id);
@@ -130,6 +134,7 @@ namespace LibraryManagement.Controllers
             return View(book);
         }
 
+        //delete confirmed
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -138,6 +143,8 @@ namespace LibraryManagement.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        //PopulateSelectionDataAsync: Prepare dropdown list data
+        //私有方法：只给 Controller 内部用
         private async Task PopulateSelectionDataAsync(int? selectedAuthorId = null, int? selectedBranchId = null)
         {
             var authors = await _bookService.GetAuthorsAsync();

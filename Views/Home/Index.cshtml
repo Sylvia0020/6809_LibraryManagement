@@ -1,8 +1,64 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="identity-shell">
+    <section class="home-hero">
+        <div class="home-hero__content">
+            <span class="home-badge">Library Member Portal</span>
+            <h1 class="home-title">Welcome to LibraryManagement</h1>
+            <p class="home-subtitle">
+                A simple library portal for managing books, authors, customers, branches, and secure member accounts.
+            </p>
+            <div class="home-actions">
+                <a class="btn btn-lg btn-primary home-primary-btn" asp-area="Identity" asp-page="/Account/Register">Create Account</a>
+                <a class="btn btn-lg home-secondary-btn" asp-area="Identity" asp-page="/Account/Login">Member Login</a>
+            </div>
+        </div>
+        <div class="home-hero__panel">
+            <h2 class="identity-section-title">What you can do here</h2>
+            <ul class="home-feature-list">
+                <li>Register and sign in with a secure local account.</li>
+                <li>Manage your member profile and account settings.</li>
+                <li>Browse books, authors, customers, and branch records from one place.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="home-grid">
+        <article class="home-card">
+            <h2>Books</h2>
+            <p>Explore and maintain the catalog of titles available in the library system.</p>
+            <a asp-controller="Book" asp-action="Index">Open Book Catalog</a>
+        </article>
+        <article class="home-card">
+            <h2>Authors</h2>
+            <p>Review author records and keep literary information organized in one place.</p>
+            <a asp-controller="Author" asp-action="Index">View Authors</a>
+        </article>
+        <article class="home-card">
+            <h2>Branches</h2>
+            <p>Track branch details and manage where books and services are available.</p>
+            <a asp-controller="LibraryBranch" asp-action="Index">See Branches</a>
+        </article>
+    </section>
 </div>
+
+
+
+@*
+@{
+   throw new UnauthorizedAccessException();
+}
+*@
+
+
+@*
+@{
+    System.IO.File.OpenRead("non_existent_file.txt");
+}
+
+@{
+   throw new UnauthorizedAccessException();
+}
+*@

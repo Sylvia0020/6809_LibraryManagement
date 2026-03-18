@@ -4,16 +4,21 @@ using LibraryManagement.ViewModels;
 
 namespace LibraryManagement.Controllers
 {
-    public class AuthorController : Controller
+    public class AuthorController : Controller 
+    //Inherit from the MVC Controller base class
     {
+        //Service layer handling author-related data and business logic
+        // (the Controller does not directly manipulate the database).
         private readonly IAuthorService _authorService;
 
+//ASP.NET Core automatically passes in the IAuthorService instance via Dependency Injection (DI).
+//stored in the field _authorService.
         public AuthorController(IAuthorService authorService)
         {
             _authorService = authorService;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index()//An asynchronous Action that returns an MVC result (page, redirect, 404,
         {
             var authors = await _authorService.GetAllAsync();
             return View(authors);
@@ -37,6 +42,8 @@ namespace LibraryManagement.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+
+        //Restrict binding to only AuthorId and Name
         public async Task<IActionResult> Create([Bind("AuthorId,Name")] Author author)
         {
             if (string.IsNullOrWhiteSpace(author.Name))
@@ -92,6 +99,7 @@ namespace LibraryManagement.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        //delete
         public async Task<IActionResult> Delete(int id)
         {
             var author = await _authorService.GetByIdAsync(id);
@@ -109,6 +117,8 @@ namespace LibraryManagement.Controllers
             return View(author);
         }
 
+
+        //delete confirmed
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -116,7 +126,7 @@ namespace LibraryManagement.Controllers
             var deleteResult = await _authorService.DeleteAsync(id);
             if (deleteResult == DeleteResult.NotFound || deleteResult == DeleteResult.Deleted)
             {
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Index));//return list page both
             }
 
             var author = await _authorService.GetByIdAsync(id);
